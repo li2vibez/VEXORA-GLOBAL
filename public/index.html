@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <title>VEXORA GLOBAL — Your World. Your Marketplace.</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">VEXORA <span>GLOBAL</span></a>
+  <nav><a href="#shop">Shop</a><a href="#sell">Become a seller</a><a href="#account">Account</a></nav>
+  <button class="cart-button" id="cart-open">Bag <b id="cart-count">0</b></button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">YOUR WORLD. YOUR MARKETPLACE.</p><h1>Your world.<br><em>Your marketplace.</em></h1>
+      <p>Discover everyday essentials, standout finds and independent sellers — all in one destination.</p>
+      <a class="gold-button" href="#shop">Explore the store</a></div>
+    <div class="hero-art"><div class="art-circle"></div><div class="art-word">VEXORA<br><small>GLOBAL MARKETPLACE</small></div></div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Explore the marketplace</h2></div>
+      <input id="search" class="search" placeholder="Search products..." aria-label="Search products"></div>
+    <div id="categories" class="categories"></div>
+    <div id="products" class="product-grid"><p>Loading products…</p></div>
+  </section>
+
+  <section class="split section" id="sell">
+    <div><p class="eyebrow">GROW WITH VEXORA</p><h2>Your store.<br><em>A wider world.</em></h2>
+      <p>Apply to become a VEXORA GLOBAL seller. Approved sellers can list products and manage their own stock.</p></div>
+    <form id="seller-form" class="panel">
+      <h3>Seller application</h3>
+      <label>Store name<input name="storeName" required></label>
+      <label>Phone / WhatsApp<input name="phone" required></label>
+      <label>Country<input name="country" required value="Nigeria"></label>
+      <label>Tell us about your store<textarea name="message" rows="3"></textarea></label>
+      <button class="gold-button" type="submit">Submit application</button><p class="hint" id="seller-message"></p>
+    </form>
+  </section>
+
+  <section class="section account-section" id="account">
+    <div class="section-heading"><div><p class="eyebrow">YOUR VEXORA ACCOUNT</p><h2>Account & seller studio</h2></div></div>
+    <div class="account-grid">
+      <div class="panel">
+        <div id="auth-state"><div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+          <form id="auth-form"><label id="name-wrap" class="hidden">Full name<input name="name"></label>
+            <label>Email<input name="email" type="email" required></label>
+            <label>Password<input name="password" type="password" minlength="10" required></label>
+            <button class="gold-button" type="submit" id="auth-submit">Sign in</button><p class="hint" id="auth-message"></p></form>
+        </div>
+        <div id="signed-in" class="hidden"><p id="welcome"></p><button class="outline-button" id="logout">Sign out</button><button class="outline-button" id="my-orders">My orders</button><div id="orders-list"></div><div id="admin-bootstrap" class="hidden"><h4>Administrator activation</h4><form id="admin-bootstrap-form"><label>One-time setup token<input name="token" type="password" required autocomplete="off"></label><button class="outline-button" type="submit">Activate administrator</button><p class="hint" id="admin-bootstrap-message"></p></form></div></div>
+      </div>
+      <div class="panel"><h3>Seller studio</h3><div id="seller-studio"><p class="hint">Sign in and submit a seller application to access your seller studio after approval.</p></div></div>
+    </div>
+    <div class="panel admin-panel hidden" id="admin-panel"><h3>Admin control room</h3><div id="admin-data"></div></div>
+  </section>
+</main>
+<footer><a class="brand" href="/">VEXORA <span>GLOBAL</span></a><p>Discover more. Shop smarter. Connect globally.</p><small>© <span id="year"></span> VEXORA GLOBAL</small></footer>
+
+<div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h2>Your bag</h2><button id="cart-close" class="close">×</button></div>
+  <div id="cart-items"></div><div class="cart-total"><span>Subtotal</span><strong id="cart-total">₦0</strong></div>
+  <form id="checkout-form">
+    <h3>Delivery details</h3>
+    <label>Full name<input name="customerName" required></label><label>Email<input name="email" type="email" required></label>
+    <label>Phone<input name="phone" required></label><label>Street address<input name="address" required></label>
+    <div class="two"><label>City<input name="city" required></label><label>State / Region<input name="region"></label></div>
+    <div class="two"><label>Postal code<input name="postalCode"></label><label>Country<input name="country" required></label></div>
+    <label>Delivery notes<textarea name="notes" rows="2"></textarea></label>
+    <p class="hint">Checkout currently charges in NGN. International card acceptance and delivery depend on your provider and courier arrangements.</p>
+    <button class="gold-button full" type="submit">Continue to secure payment</button><p class="hint" id="checkout-message"></p>
+  </form>
+</aside>
+<script src="/app.js"></script>
+</body></html>
+
