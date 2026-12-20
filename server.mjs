@@ -79,8 +79,11 @@ if (!count) {
     ["Kids Backpack","Kids & Toys","A lightweight everyday backpack.",240000,"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900",18],
     ["Pantry Essentials Box","Groceries","A sample pantry bundle.",280000,"https://images.unsplash.com/photo-1542838132-92c53300491e?w=900",10]
   ];
-  const demoSeller = db.prepare("INSERT OR IGNORE INTO sellers(user_id,store_name,phone,country,status) VALUES(0,'VEXORA GLOBAL Store','0000000000','Nigeria','approved')").run();
-  const sellerId = Number(demoSeller.lastInsertRowid) || db.prepare("SELECT id FROM sellers WHERE user_id=0").get().id;
+  const demoUserEmail = "demo-store@vexora.local";
+db.prepare("INSERT OR IGNORE INTO users(name,email,password_hash,role) VALUES(?,?,?,'customer')").run("VEXORA GLOBAL Store",demoUserEmail,"!");
+const demoUserId = db.prepare("SELECT id FROM users WHERE email=?").get(demoUserEmail).id;
+db.prepare("INSERT OR IGNORE INTO sellers(user_id,store_name,phone,country,status) VALUES(?,?,?,'Nigeria','approved')").run(demoUserId,"VEXORA GLOBAL Store","0000000000");
+const sellerId = db.prepare("SELECT id FROM sellers WHERE user_id=?").get(demoUserId).id;
   const ins = db.prepare("INSERT INTO products(seller_id,name,description,category,price_kobo,image_url,stock) VALUES(?,?,?,?,?,?,?)");
   for (const p of demo) {
     const image = p[4].includes("transmission") ? "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900" : p[4];
